@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 110,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./src/styles/global.css"
+  },
+  "astro": {},
+  "associations": [
+    {
+      "files": ["*.astro"],
+      "language": "astro"
+    }
+  ],
+  "ignorePatterns": [
+    "dist/",
+    ".astro/",
+    ".impeccable/",
+    "package-lock.json",
+    "research.md",
+    ".claude/",
+    ".agents/",
+    "skills-lock.json",
+    "src/content/podcastFrames.json"
+  ]
+}
