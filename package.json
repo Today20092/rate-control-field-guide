@@ -7,8 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "format": "prettier --write .",
-    "check": "astro check && eslint . && prettier --check . && node scripts/check-tokens.mjs && npm test",
+    "format": "oxfmt",
+    "check": "astro sync && tsrs --noEmit --runExternalCode && eslint . && oxfmt --check && node scripts/check-tokens.mjs && npm test",
     "test": "node --test src/lib/"
   },
   "dependencies": {
@@ -27,7 +27,8 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/compiler-rs": "^0.6.0",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@eslint/js": "^10.0.1",
     "@remotion/cli": "4.0.545",
     "@remotion/media": "4.0.545",
@@ -39,10 +40,9 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "oxfmt": "^0.84.0",
     "remotion": "4.0.545",
+    "tsrs": "^7.1.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0"
   },

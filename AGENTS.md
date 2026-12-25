@@ -26,8 +26,8 @@ Node `>=22.23.4` (see `.nvmrc`).
 npm run dev       # local dev server
 npm run build     # static build to dist/
 npm run preview   # serve the build
-npm run format    # prettier --write .
-npm run check     # astro check, eslint, prettier --check, token check, tests
+npm run format    # oxfmt
+npm run check     # tsrs type check, eslint, oxfmt --check, token check, tests
 npm test          # node --test src/lib/ (node:test, no Vitest)
 node --test --test-name-pattern="bitrate" src/lib/   # one test by name
 node scripts/make-clips.mjs <source> <start s> [secs]  # real clip + frame sizes (needs ffmpeg)
@@ -47,7 +47,7 @@ Run `npm run check` before calling work done. CI (`.github/workflows/deploy-page
 - Content must be readable without JS, and motion must respect `prefers-reduced-motion`.
 - Controls: tabs, sliders and meters come from `src/components/ui` (Base UI handles their keyboard and ARIA). Toggle groups stay native `<button aria-pressed class="ctl">`. Keep every target at least 44px. The shadcn colour names (`primary`, `muted`, `input`, `ring`...) in `global.css` map onto the palette; do not add new raw values for them.
 - Asset and link URLs must work under the `/rate-control-field-guide` base set in `astro.config.mjs`.
-- Keep `typescript` pinned at `~6.0.3`: newer versions break `@astrojs/check` and `typescript-eslint`.
+- Keep `typescript` pinned at `~6.0.3`: newer versions break `typescript-eslint`. Type checks run with `tsrs`.
 - Do not add dependencies without asking.
 
 ## Git
