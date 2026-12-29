@@ -28,8 +28,8 @@ npm run build     # static build to dist/
 npm run preview   # serve the build
 npm run format    # oxfmt
 npm run check     # tsrs type check, eslint, oxfmt --check, token check, tests, then the Pages build
-npm test          # node --test src/lib/ (node:test, no Vitest)
-node --test --test-name-pattern="bitrate" src/lib/   # one test by name
+npm test          # node --test "src/lib/**/*.test.ts" (node:test, no Vitest)
+node --test --test-name-pattern="bitrate" "src/lib/**/*.test.ts"   # one test by name
 node scripts/make-clips.mjs <source> <start s> [secs]  # real clip + frame sizes (needs ffmpeg)
 npx remotion studio remotion/index.ts                    # preview videos
 npx remotion render remotion/index.ts NoKeyFrame public/video/no-key-frame.mp4 --crf=24

@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "format": "oxfmt",
     "check": "astro sync && tsrs --noEmit --runExternalCode && eslint . && oxfmt --check && node scripts/check-tokens.mjs && npm test && npm run build",
-    "test": "node --test src/lib/"
+    "test": "node --test \"src/lib/**/*.test.ts\""
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
