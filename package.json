@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "format": "oxfmt",
-    "check": "astro sync && tsrs --noEmit --runExternalCode && eslint . && oxfmt --check && node scripts/check-tokens.mjs && npm test",
+    "check": "astro sync && tsrs --noEmit --runExternalCode && eslint . && oxfmt --check && node scripts/check-tokens.mjs && npm test && npm run build",
     "test": "node --test src/lib/"
   },
   "dependencies": {

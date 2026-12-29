@@ -27,7 +27,7 @@ npm run dev       # local dev server
 npm run build     # static build to dist/
 npm run preview   # serve the build
 npm run format    # oxfmt
-npm run check     # tsrs type check, eslint, oxfmt --check, token check, tests
+npm run check     # tsrs type check, eslint, oxfmt --check, token check, tests, then the Pages build
 npm test          # node --test src/lib/ (node:test, no Vitest)
 node --test --test-name-pattern="bitrate" src/lib/   # one test by name
 node scripts/make-clips.mjs <source> <start s> [secs]  # real clip + frame sizes (needs ffmpeg)
@@ -35,7 +35,7 @@ npx remotion studio remotion/index.ts                    # preview videos
 npx remotion render remotion/index.ts NoKeyFrame public/video/no-key-frame.mp4 --crf=24
 ```
 
-Run `npm run check` before calling work done. CI (`.github/workflows/deploy-pages.yml`) only runs `npm ci` and `npm run build` on push to `main` and deploys, so nothing else catches a failing check.
+Run `npm run check` before calling work done. CI (`.github/workflows/ci.yml`) runs the same command on every pull request and on `main`. Deploy (`.github/workflows/deploy-pages.yml`) builds and publishes on push to `main`.
 
 ## Rules
 
